@@ -97,7 +97,7 @@ a{color:inherit;text-decoration:none}
 .pf-strip{transform:none!important;margin:0 0 30px;height:56px;position:relative;z-index:3;clip-path:none}
 .pf-strip-track{animation:marquee 28s linear infinite;will-change:transform}
 .pf-hero{--pointer-x:72%;--pointer-y:45%;isolation:isolate}
-.pf-hero-image{transform:scale(1.015);transition:transform .25s ease-out;background-position:calc(50% + (var(--pointer-x) - 50%)*.035) calc(42% + (var(--pointer-y) - 50%)*.025)}
+.pf-hero-image{transform:scale(1.015);transition:transform .25s ease-out}
 .pf-hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(420px circle at var(--pointer-x) var(--pointer-y),rgba(237,28,36,.14),transparent 68%);mix-blend-mode:screen;transition:background .12s}
 .pf-hero-orb{position:absolute;z-index:1;pointer-events:none;border-radius:50%;filter:blur(1px);mix-blend-mode:screen;will-change:transform}
 .pf-orb-one{width:210px;height:210px;right:16%;top:20%;background:radial-gradient(circle at 35% 30%,#ff777788,#ed1c2430 38%,transparent 72%);border:1px solid #ff4a4a30;box-shadow:inset -18px -20px 45px #0008,0 0 65px #ed1c2425;animation:orbDrift 9s ease-in-out infinite}

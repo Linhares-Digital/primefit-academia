@@ -64,7 +64,7 @@ function Home() {
       <div className="pf-hero-vertical">DISCIPLINA · FOCO · EVOLUÇÃO</div>
     </section>
 
-    <section className="pf-strip" aria-label="Manifesto"><div className="pf-strip-track"><span>FOCO</span><span>DISCIPLINA</span><b>✳</b><span>EVOLUÇÃO</span><b>✳</b><span>SUPERAÇÃO</span><b>✳</b><span>FOCO</span><b>✳</b><span>DISCIPLINA</span><b>✳</b><span>EVOLUÇÃO</span><b>✳</b></div></section>
+    <section className="pf-strip" aria-label="Manifesto"><div className="pf-strip-track"><span>FOCO</span><span>DISCIPLINA</span><span>EVOLUÇÃO</span><span>SUPERAÇÃO</span><span>FOCO</span><span>DISCIPLINA</span><span>EVOLUÇÃO</span></div></section>
 
     <section className="pf-intro pf-section" id="experiencia">
       <div className="pf-section-label"><span>01 / A EXPERIÊNCIA</span><span>MAIS QUE TREINAR. TRANSFORMAR.</span></div>

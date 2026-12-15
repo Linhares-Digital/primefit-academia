@@ -50,9 +50,9 @@ function Home() {
       <button className="pf-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>{menuOpen ? <X/> : <Menu/>}</button>
     </header>
 
-    <section className="pf-hero" id="inicio">
+    <section className="pf-hero" id="inicio" onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--pointer-x", `${(e.clientX-r.left)/r.width*100}%`); e.currentTarget.style.setProperty("--pointer-y", `${(e.clientY-r.top)/r.height*100}%`); }}>
       <div className="pf-hero-image" />
-      <div className="pf-hero-grain" />
+      <div className="pf-hero-grain" /><div className="pf-hero-orb pf-orb-one" /><div className="pf-hero-orb pf-orb-two" /><div className="pf-hero-orb pf-orb-three" /><div className="pf-hero-crosshair">✳</div>
       <div className="pf-hero-content">
         <div className="pf-kicker"><span className="pf-kicker-line"/> PERFORMANCE COMEÇA COM UMA ESCOLHA</div>
         <h1>SUPERE SEUS<br/>LIMITES<span>.</span><br/><em>CONSTRUA SUA</em><br/>MELHOR VERSÃO<span>.</span></h1>
@@ -75,7 +75,7 @@ function Home() {
     <section className="pf-modalities pf-section" id="modalidades">
       <div className="pf-section-label"><span>02 / ENCONTRE SEU TREINO</span><span>ESCOLHA SEU CAMINHO</span></div>
       <div className="pf-heading-row"><h2>FEITO PARA<br/><span>IR ALÉM.</span></h2><p>Uma rotina de treino que acompanha seus objetivos. Explore as modalidades da PrimeFit.</p></div>
-      <div className="pf-mod-grid">{modalities.map((m, i) => <article className={`pf-mod-card pf-mod-${i + 1}`} key={m.n} style={{ "--card-image": `url(${m.image})` } as React.CSSProperties}><div className="pf-mod-bg"/><div className="pf-mod-top"><span>{m.n} / 05</span><span>{m.tag}</span></div><div className="pf-mod-info"><h3>{m.title}</h3><p>{m.desc}</p><button onClick={openLead} aria-label={`Saiba mais sobre ${m.title}`}><ArrowUpRight/></button></div></article>)}</div>
+      <div className="pf-mod-grid">{modalities.map((m, i) => <article className={`pf-mod-card pf-mod-${i + 1}`} key={m.n} style={{ "--card-image": `url(${m.image})` } as React.CSSProperties} onPointerMove={(e) => { const r=e.currentTarget.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5; const y=(e.clientY-r.top)/r.height-.5; e.currentTarget.style.setProperty("--tilt-x", `${-y*9}deg`); e.currentTarget.style.setProperty("--tilt-y", `${x*11}deg`); e.currentTarget.style.setProperty("--shine-x", `${(x+.5)*100}%`); e.currentTarget.style.setProperty("--shine-y", `${(y+.5)*100}%`); }} onPointerLeave={(e) => { e.currentTarget.style.setProperty("--tilt-x","0deg"); e.currentTarget.style.setProperty("--tilt-y","0deg"); }}><div className="pf-mod-bg"/><div className="pf-mod-top"><span>{m.n} / 05</span><span>{m.tag}</span></div><div className="pf-mod-info"><h3>{m.title}</h3><p>{m.desc}</p><button onClick={openLead} aria-label={`Saiba mais sobre ${m.title}`}><ArrowUpRight/></button></div></article>)}</div>
     </section>
 
     <section className="pf-quote"><div className="pf-quote-image"/><div className="pf-quote-content"><span className="pf-section-label">03 / MENTE FORTE. CORPO EM MOVIMENTO.</span><h2>NÃO É SOBRE<br/>SER MELHOR QUE<br/><span>ALGUÉM.</span><br/>É SOBRE SER<br/>MELHOR QUE ONTEM<span className="red-dot">.</span></h2><p>Seu progresso. Suas conquistas. Sua história.</p><button className="pf-button pf-button-red" onClick={openLead}>DÊ O PRIMEIRO PASSO <ArrowUpRight size={18}/></button></div></section>

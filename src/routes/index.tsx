@@ -52,7 +52,7 @@ function Home() {
 
     <section className="pf-hero" id="inicio" onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--pointer-x", `${(e.clientX-r.left)/r.width*100}%`); e.currentTarget.style.setProperty("--pointer-y", `${(e.clientY-r.top)/r.height*100}%`); }}>
       <div className="pf-hero-image" />
-      <div className="pf-hero-grain" /><div className="pf-hero-orb pf-orb-one" /><div className="pf-hero-orb pf-orb-two" /><div className="pf-hero-orb pf-orb-three" /><div className="pf-hero-crosshair">✳</div>
+      <div className="pf-hero-grain" /><div className="pf-hero-crosshair">✳</div>
       <div className="pf-hero-content">
         <div className="pf-kicker"><span className="pf-kicker-line"/> PERFORMANCE COMEÇA COM UMA ESCOLHA</div>
         <h1>SUPERE SEUS<br/>LIMITES<span>.</span><br/><em>CONSTRUA SUA</em><br/>MELHOR VERSÃO<span>.</span></h1>

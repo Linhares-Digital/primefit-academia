@@ -52,7 +52,7 @@ function Home() {
 
     <section className="pf-hero" id="inicio" onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--pointer-x", `${(e.clientX-r.left)/r.width*100}%`); e.currentTarget.style.setProperty("--pointer-y", `${(e.clientY-r.top)/r.height*100}%`); }}>
       <div className="pf-hero-image" />
-      <div className="pf-hero-grain" /><div className="pf-hero-crosshair">✳</div>
+      <div className="pf-hero-grain" />
       <div className="pf-hero-content">
         <div className="pf-kicker"><span className="pf-kicker-line"/> PERFORMANCE COMEÇA COM UMA ESCOLHA</div>
         <h1>SUPERE SEUS<br/>LIMITES<span>.</span><br/><em>CONSTRUA SUA</em><br/>MELHOR VERSÃO<span>.</span></h1>
@@ -64,11 +64,11 @@ function Home() {
       <div className="pf-hero-vertical">DISCIPLINA · FOCO · EVOLUÇÃO</div>
     </section>
 
-    <section className="pf-strip" aria-label="Manifesto"><div className="pf-strip-track"><span>FOCO</span><b>✳</b><span>DISCIPLINA</span><b>✳</b><span>EVOLUÇÃO</span><b>✳</b><span>SUPERAÇÃO</span><b>✳</b><span>FOCO</span><b>✳</b><span>DISCIPLINA</span><b>✳</b><span>EVOLUÇÃO</span><b>✳</b></div></section>
+    <section className="pf-strip" aria-label="Manifesto"><div className="pf-strip-track"><span>FOCO</span><span>DISCIPLINA</span><b>✳</b><span>EVOLUÇÃO</span><b>✳</b><span>SUPERAÇÃO</span><b>✳</b><span>FOCO</span><b>✳</b><span>DISCIPLINA</span><b>✳</b><span>EVOLUÇÃO</span><b>✳</b></div></section>
 
     <section className="pf-intro pf-section" id="experiencia">
       <div className="pf-section-label"><span>01 / A EXPERIÊNCIA</span><span>MAIS QUE TREINAR. TRANSFORMAR.</span></div>
-      <div className="pf-intro-grid"><h2>O SEU LIMITE<br/>É <span>APENAS</span><br/>O COMEÇO<span className="red-dot">.</span></h2><div className="pf-intro-copy"><span className="pf-cross">✳</span><p>Grandes mudanças começam com uma decisão. Encontre seu ritmo, desafie sua própria marca e construa uma versão mais forte de você a cada treino.</p><a href="#modalidades" className="pf-text-link">DESCUBRA AS MODALIDADES <ArrowUpRight size={16}/></a></div></div>
+      <div className="pf-intro-grid"><h2>O SEU LIMITE<br/>É <span>APENAS</span><br/>O COMEÇO<span className="red-dot">.</span></h2><div className="pf-intro-copy"><p>Grandes mudanças começam com uma decisão. Encontre seu ritmo, desafie sua própria marca e construa uma versão mais forte de você a cada treino.</p><a href="#modalidades" className="pf-text-link">DESCUBRA AS MODALIDADES <ArrowUpRight size={16}/></a></div></div>
       <div className="pf-feature-row"><div><Dumbbell/><strong>SEU RITMO</strong><span>Uma jornada de cada vez.</span></div><div><Zap/><strong>SUA ENERGIA</strong><span>Movimento que impulsiona.</span></div><div><ShieldCheck/><strong>SUA EVOLUÇÃO</strong><span>Consistência em cada etapa.</span></div></div>
     </section>
 

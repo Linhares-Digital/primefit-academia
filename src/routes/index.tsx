@@ -64,11 +64,11 @@ function Home() {
       <div className="pf-hero-vertical">DISCIPLINA · FOCO · EVOLUÇÃO</div>
     </section>
 
-    <section className="pf-strip" aria-label="Manifesto"><div className="pf-strip-track"><span>FOCO</span><span>DISCIPLINA</span><span>EVOLUÇÃO</span><span>SUPERAÇÃO</span><span>FOCO</span><span>DISCIPLINA</span><span>EVOLUÇÃO</span></div></section>
+    <section className="pf-strip" aria-label="Manifesto"><div className="pf-strip-track"><span>FOCO</span><b>🏋️</b><span>DISCIPLINA</span><b>🏋️</b><span>EVOLUÇÃO</span><b>🏋️</b><span>SUPERAÇÃO</span><b>🏋️</b><span>FOCO</span><b>🏋️</b><span>DISCIPLINA</span><b>🏋️</b><span>EVOLUÇÃO</span></div></section>
 
     <section className="pf-intro pf-section" id="experiencia">
       <div className="pf-section-label"><span>01 / A EXPERIÊNCIA</span><span>MAIS QUE TREINAR. TRANSFORMAR.</span></div>
-      <div className="pf-intro-grid"><h2>O SEU LIMITE<br/>É <span>APENAS</span><br/>O COMEÇO<span className="red-dot">.</span></h2><div className="pf-intro-copy"><p>Grandes mudanças começam com uma decisão. Encontre seu ritmo, desafie sua própria marca e construa uma versão mais forte de você a cada treino.</p><a href="#modalidades" className="pf-text-link">DESCUBRA AS MODALIDADES <ArrowUpRight size={16}/></a></div></div>
+      <div className="pf-intro-grid"><h2>O SEU LIMITE<br/>É <span>APENAS</span><br/>O COMEÇO<span className="red-dot">.</span></h2><div className="pf-intro-copy"><span className="pf-cross" role="img" aria-label="peso">🏋️</span><p>Grandes mudanças começam com uma decisão. Encontre seu ritmo, desafie sua própria marca e construa uma versão mais forte de você a cada treino.</p><a href="#modalidades" className="pf-text-link">DESCUBRA AS MODALIDADES <ArrowUpRight size={16}/></a></div></div>
       <div className="pf-feature-row"><div><Dumbbell/><strong>SEU RITMO</strong><span>Uma jornada de cada vez.</span></div><div><Zap/><strong>SUA ENERGIA</strong><span>Movimento que impulsiona.</span></div><div><ShieldCheck/><strong>SUA EVOLUÇÃO</strong><span>Consistência em cada etapa.</span></div></div>
     </section>
 

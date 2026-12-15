@@ -91,3 +91,54 @@ a{color:inherit;text-decoration:none}
 @media(max-width:420px){.pf-hero h1{font-size:47px}.pf-hero-bottom{letter-spacing:.8px}.pf-mod-card{height:290px}.pf-mod-info h3{font-size:22px}.pf-mod-info p{font-size:9px}.pf-section-label span:last-child{max-width:110px;text-align:right}.pf-modal h2{font-size:48px}}
 @media(hover:none){.pf-mod-card:hover{transform:none;box-shadow:none}.pf-mod-card:hover .pf-mod-bg{transform:none;filter:grayscale(65%)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* PrimeFit motion pass: straight marquee, depth, glow and touch feedback */
+.pf-strip{transform:none!important;margin:0 0 30px;height:56px;position:relative;z-index:3;clip-path:none}
+.pf-strip-track{animation:marquee 28s linear infinite;will-change:transform}
+.pf-hero{--pointer-x:72%;--pointer-y:45%;isolation:isolate}
+.pf-hero-image{transform:scale(1.015);transition:transform .25s ease-out;background-position:calc(50% + (var(--pointer-x) - 50%)*.035) calc(42% + (var(--pointer-y) - 50%)*.025)}
+.pf-hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(420px circle at var(--pointer-x) var(--pointer-y),rgba(237,28,36,.14),transparent 68%);mix-blend-mode:screen;transition:background .12s}
+.pf-hero-orb{position:absolute;z-index:1;pointer-events:none;border-radius:50%;filter:blur(1px);mix-blend-mode:screen;will-change:transform}
+.pf-orb-one{width:210px;height:210px;right:16%;top:20%;background:radial-gradient(circle at 35% 30%,#ff777788,#ed1c2430 38%,transparent 72%);border:1px solid #ff4a4a30;box-shadow:inset -18px -20px 45px #0008,0 0 65px #ed1c2425;animation:orbDrift 9s ease-in-out infinite}
+.pf-orb-two{width:95px;height:95px;right:34%;bottom:17%;background:radial-gradient(circle at 35% 28%,#ffffff55,#ed1c2430 45%,transparent 72%);border:1px solid #ffffff35;box-shadow:0 0 38px #ed1c2430;animation:orbDrift 7s ease-in-out -2s infinite reverse}
+.pf-orb-three{width:42px;height:42px;right:10%;top:54%;background:radial-gradient(circle at 30% 25%,#fff9,#ed1c2488 55%,#ed1c2400 75%);box-shadow:0 0 30px #ed1c2470;animation:orbDrift 5s ease-in-out -1s infinite}
+.pf-hero-crosshair{position:absolute;z-index:1;right:28%;top:24%;font-size:34px;color:#ed1c2488;text-shadow:0 0 22px #ed1c24;pointer-events:none;animation:spinSlow 18s linear infinite}
+.pf-mod-card{perspective:900px;transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateZ(0);transition:transform .18s ease-out,box-shadow .35s}
+.pf-mod-card:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--shine-x,50%) var(--shine-y,50%),rgba(255,255,255,.2),transparent 45%);transition:opacity .25s}
+.pf-mod-card:hover:after,.pf-mod-card:active:after{opacity:1}
+.pf-mod-card:hover{box-shadow:0 24px 55px #000b,0 0 0 1px #ed1c2455}
+.pf-mod-card:hover .pf-mod-info{transform:translateZ(24px)}
+.pf-mod-info{transition:transform .25s ease-out}
+.pf-button,.pf-nav-cta,.pf-plan-placeholder button,.pf-mod-info button{position:relative;overflow:hidden}
+.pf-button:before,.pf-nav-cta:before{content:"";position:absolute;inset:-80% auto -80% -35%;width:24%;transform:rotate(22deg) translateX(-220%);background:linear-gradient(90deg,transparent,#ffffff70,transparent);transition:transform .65s}
+.pf-button:hover:before,.pf-nav-cta:hover:before{transform:rotate(22deg) translateX(650%)}
+.pf-plan-placeholder{transform-style:preserve-3d;transition:transform .4s,box-shadow .4s}
+.pf-plan-placeholder:hover{transform:translateY(-7px) perspective(900px) rotateX(2deg);box-shadow:0 25px 60px #0009,0 0 40px #ed1c2410}
+.pf-plan-placeholder:after{animation:orbDrift 8s ease-in-out infinite}
+.pf-feature-row>div{transition:background .3s,transform .3s;padding-top:30px;padding-bottom:30px}
+.pf-feature-row>div:hover{background:linear-gradient(135deg,#ed1c2412,transparent);transform:translateY(-4px)}
+.pf-feature-row svg{transition:transform .35s,filter .35s}
+.pf-feature-row>div:hover svg{transform:translateY(-4px) rotate(-9deg) scale(1.15);filter:drop-shadow(0 0 9px #ed1c24)}
+.pf-hero-stamp{transition:box-shadow .3s}
+.pf-hero-stamp:hover{box-shadow:0 0 35px #ed1c2440,inset 0 0 25px #ed1c2420}
+@keyframes orbDrift{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}33%{transform:translate3d(12px,-18px,0) rotate(8deg)}66%{transform:translate3d(-10px,12px,0) rotate(-5deg)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@media(max-width:800px){
+ .pf-strip{height:48px;transform:none!important;margin-bottom:22px}
+ .pf-strip-track{gap:25px;font-size:16px;animation-duration:23s}
+ .pf-hero-orb{opacity:.65;transform:scale(.72)}
+ .pf-orb-one{right:3%;top:17%}
+ .pf-orb-two{right:22%;bottom:13%}
+ .pf-orb-three{right:5%;top:61%}
+ .pf-hero-crosshair{right:13%;top:27%;font-size:25px}
+ .pf-mod-card:active{transform:scale(.985);box-shadow:0 0 0 1px #ed1c2488,0 16px 35px #000b}
+ .pf-mod-card:active .pf-mod-bg{transform:scale(1.055);filter:grayscale(0%)}
+ .pf-plan-placeholder:active{transform:scale(.99)}
+}
+@media(hover:none){
+ .pf-mod-card:hover{transform:none}
+ .pf-mod-card:active{transform:scale(.985)}
+ .pf-mod-card:active:after{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.pf-orb-one,.pf-orb-two,.pf-orb-three,.pf-hero-crosshair,.pf-plan-placeholder:after{animation:none!important}}

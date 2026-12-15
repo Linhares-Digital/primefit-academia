@@ -99,7 +99,6 @@ a{color:inherit;text-decoration:none}
 .pf-hero{--pointer-x:72%;--pointer-y:45%;isolation:isolate}
 .pf-hero-image{transform:scale(1.015);transition:transform .25s ease-out}
 .pf-hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(420px circle at var(--pointer-x) var(--pointer-y),rgba(237,28,36,.14),transparent 68%);mix-blend-mode:screen;transition:background .12s}
-.pf-hero-crosshair{position:absolute;z-index:1;right:28%;top:24%;font-size:34px;color:#ed1c2488;text-shadow:0 0 22px #ed1c24;pointer-events:none;animation:spinSlow 18s linear infinite}
 .pf-mod-card{perspective:900px;transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateZ(0);transition:transform .18s ease-out,box-shadow .35s}
 .pf-mod-card:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--shine-x,50%) var(--shine-y,50%),rgba(255,255,255,.2),transparent 45%);transition:opacity .25s}
 .pf-mod-card:hover:after,.pf-mod-card:active:after{opacity:1}
@@ -117,11 +116,9 @@ a{color:inherit;text-decoration:none}
 .pf-feature-row>div:hover svg{transform:translateY(-4px) rotate(-9deg) scale(1.15);filter:drop-shadow(0 0 9px #ed1c24)}
 .pf-hero-stamp{transition:box-shadow .3s}
 .pf-hero-stamp:hover{box-shadow:0 0 35px #ed1c2440,inset 0 0 25px #ed1c2420}
-@keyframes spinSlow{to{transform:rotate(360deg)}}
 @media(max-width:800px){
  .pf-strip{height:48px;transform:none!important;margin-bottom:22px}
  .pf-strip-track{gap:25px;font-size:16px;animation-duration:23s}
- .pf-hero-crosshair{right:13%;top:27%;font-size:25px}
  .pf-mod-card:active{transform:scale(.985);box-shadow:0 0 0 1px #ed1c2488,0 16px 35px #000b}
  .pf-mod-card:active .pf-mod-bg{transform:scale(1.055);filter:grayscale(0%)}
  .pf-plan-placeholder:active{transform:scale(.99)}
@@ -131,4 +128,3 @@ a{color:inherit;text-decoration:none}
  .pf-mod-card:active{transform:scale(.985)}
  .pf-mod-card:active:after{opacity:1}
 }
-@media(prefers-reduced-motion:reduce){.pf-hero-crosshair{animation:none!important}}

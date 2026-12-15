@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Dumbbell, Instagram, Menu, MoveUpRight, Play, ShieldCheck, Sparkles, Timer, Users, X, Zap } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Dumbbell, Menu, ShieldCheck, Sparkles, X, Zap } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 
 const DESCRIPTION = "PrimeFit Academia — supere seus limites e construa sua melhor versão.";

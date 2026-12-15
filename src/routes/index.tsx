@@ -58,7 +58,7 @@ function Home() {
         <h1>SUPERE SEUS<br/>LIMITES<span>.</span><br/><em>CONSTRUA SUA</em><br/>MELHOR VERSÃO<span>.</span></h1>
         <p>Seu próximo nível começa aqui.</p>
         <div className="pf-hero-actions"><a className="pf-button pf-button-red" href="#planos">CONHEÇA NOSSOS PLANOS <ArrowUpRight size={18}/></a><button className="pf-button pf-button-outline" onClick={openLead}>MATRICULE-SE AGORA <ArrowRight size={18}/></button></div>
-        <div className="pf-hero-bottom"><span><span className="pf-live-dot"/> SUA JORNADA COMEÇA HOJE</span><a href="#modalidades">ROLE PARA EXPLORAR <ArrowDown size={14}/></a></div>
+        <div className="pf-hero-bottom"><span>SUA JORNADA COMEÇA HOJE</span><a href="#modalidades">ROLE PARA EXPLORAR <ArrowDown size={14}/></a></div>
       </div>
       <div className="pf-hero-stamp"><span>NO EXCUSES</span><strong>PF<span>.</span></strong><span>JUST RESULTS</span></div>
       <div className="pf-hero-vertical">DISCIPLINA · FOCO · EVOLUÇÃO</div>

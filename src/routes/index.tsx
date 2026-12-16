@@ -38,7 +38,7 @@ function Home() {
   const submitLead = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const msg = encodeURIComponent(`Olá, PrimeFit! Meu nome é ${form.name}. Telefone: ${form.phone}. Interesse: ${form.interest}. ${form.message}`);
-    const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
+    const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER ?? "62994897943").replace(/\D/g, "");
     if (!whatsappNumber) {
       setLeadError("O WhatsApp oficial da academia ainda não foi configurado. Sua solicitação não foi enviada.");
       return;

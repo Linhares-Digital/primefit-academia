@@ -26,6 +26,7 @@ function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [leadOpen, setLeadOpen] = useState(false);
   const [leadSent, setLeadSent] = useState(false);
+  const [leadError, setLeadError] = useState("");
   const [form, setForm] = useState({ name: "", phone: "", interest: "Quero conhecer os planos", message: "" });
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -33,11 +34,16 @@ function Home() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  const openLead = () => { setLeadSent(false); setLeadOpen(true); setMenuOpen(false); };
+  const openLead = () => { setLeadSent(false); setLeadError(""); setLeadOpen(true); setMenuOpen(false); };
   const submitLead = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const msg = encodeURIComponent(`Olá, PrimeFit! Meu nome é ${form.name}. Telefone: ${form.phone}. Interesse: ${form.interest}. ${form.message}`);
-    window.open(`https://wa.me/?text=${msg}`, "_blank", "noopener,noreferrer");
+    const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
+    if (!whatsappNumber) {
+      setLeadError("O WhatsApp oficial da academia ainda não foi configurado. Sua solicitação não foi enviada.");
+      return;
+    }
+    window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, "_blank", "noopener,noreferrer");
     setLeadSent(true);
   };
   return <main className="pf-site">
@@ -88,6 +94,6 @@ function Home() {
 
     <a className="pf-whatsapp" href="https://wa.me/?text=Ol%C3%A1%2C%20quero%20conhecer%20a%20PrimeFit!" target="_blank" rel="noreferrer" aria-label="Fale com a PrimeFit pelo WhatsApp"><span className="pf-whatsapp-pulse"/>WA</a>
 
-    {leadOpen && <div className="pf-modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setLeadOpen(false); }}><section className="pf-modal" role="dialog" aria-modal="true" aria-labelledby="lead-title"><button className="pf-modal-close" onClick={() => setLeadOpen(false)} aria-label="Fechar"><X/></button>{leadSent ? <div className="pf-success"><span><Check size={28}/></span><h2>QUASE LÁ<span>.</span></h2><p>Seu aplicativo de mensagens foi aberto com os dados preenchidos. Envie a mensagem para falar com a equipe PrimeFit.</p><button className="pf-button pf-button-red" onClick={() => setLeadOpen(false)}>FECHAR</button></div> : <><span className="pf-modal-kicker">COMECE SUA JORNADA</span><h2 id="lead-title">FALE COM A<br/><span>PRIMEFIT.</span></h2><p>Deixe seus dados e entre em contato com nossa equipe para conhecer planos e matrículas.</p><form onSubmit={submitLead}><label>SEU NOME<input required value={form.name} onChange={e => setForm({...form, name:e.target.value})} placeholder="Como podemos te chamar?"/></label><label>WHATSAPP<input required type="tel" value={form.phone} onChange={e => setForm({...form, phone:e.target.value})} placeholder="(00) 00000-0000"/></label><label>SEU INTERESSE<select value={form.interest} onChange={e => setForm({...form, interest:e.target.value})}><option>Quero conhecer os planos</option><option>Quero fazer minha matrícula</option><option>Quero conhecer as modalidades</option><option>Tenho outra dúvida</option></select></label><label>MENSAGEM (OPCIONAL)<textarea value={form.message} onChange={e => setForm({...form, message:e.target.value})} placeholder="Conte um pouco sobre o que procura..."/></label><button className="pf-button pf-button-red pf-submit" type="submit">CONTINUAR PELO WHATSAPP <ArrowUpRight size={18}/></button></form></>}</section></div>}
+    {leadOpen && <div className="pf-modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setLeadOpen(false); }}><section className="pf-modal" role="dialog" aria-modal="true" aria-labelledby="lead-title"><button className="pf-modal-close" onClick={() => setLeadOpen(false)} aria-label="Fechar"><X/></button>{leadSent ? <div className="pf-success"><span><Check size={28}/></span><h2>QUASE LÁ<span>.</span></h2><p>Seu aplicativo de mensagens foi aberto com os dados preenchidos. Envie a mensagem para falar com a equipe PrimeFit.</p><button className="pf-button pf-button-red" onClick={() => setLeadOpen(false)}>FECHAR</button></div> : <><span className="pf-modal-kicker">COMECE SUA JORNADA</span><h2 id="lead-title">FALE COM A<br/><span>PRIMEFIT.</span></h2><p>Deixe seus dados e entre em contato com nossa equipe para conhecer planos e matrículas.</p><form onSubmit={submitLead}>{leadError && <p role="alert" className="pf-form-error">{leadError}</p>}<label>SEU NOME<input required value={form.name} onChange={e => setForm({...form, name:e.target.value})} placeholder="Como podemos te chamar?"/></label><label>WHATSAPP<input required type="tel" value={form.phone} onChange={e => setForm({...form, phone:e.target.value})} placeholder="(00) 00000-0000"/></label><label>SEU INTERESSE<select value={form.interest} onChange={e => setForm({...form, interest:e.target.value})}><option>Quero conhecer os planos</option><option>Quero fazer minha matrícula</option><option>Quero conhecer as modalidades</option><option>Tenho outra dúvida</option></select></label><label>MENSAGEM (OPCIONAL)<textarea value={form.message} onChange={e => setForm({...form, message:e.target.value})} placeholder="Conte um pouco sobre o que procura..."/></label><button className="pf-button pf-button-red pf-submit" type="submit">CONTINUAR PELO WHATSAPP <ArrowUpRight size={18}/></button></form></>}</section></div>}
   </main>;
 }
